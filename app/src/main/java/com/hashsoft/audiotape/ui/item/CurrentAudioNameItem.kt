@@ -23,6 +23,7 @@ fun CurrentAudioNameItem(
     count: Int,
     position: Long,
     name: String,
+    isPlaying: Boolean = false,
     style: TextStyle = LocalTextStyle.current
 ) {
     Row(
@@ -37,9 +38,13 @@ fun CurrentAudioNameItem(
                     count
                 )
             )
-            Text(
-                text = formatMillis(position),
-            )
+            if (isPlaying) {
+                com.hashsoft.audiotape.ui.animation.EqualizerAnimation()
+            } else {
+                Text(
+                    text = formatMillis(position),
+                )
+            }
             Text(
                 text = name,
                 maxLines = 1,

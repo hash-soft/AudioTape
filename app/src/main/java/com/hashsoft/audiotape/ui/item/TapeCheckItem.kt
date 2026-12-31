@@ -69,6 +69,7 @@ fun TapeCheckItem(
     createTime: Long,
     lastPlayedAt: Long,
     isCurrent: Boolean,
+    isPlaying: Boolean,
     status: ItemStatus,
     isChecked: Boolean,
     onCheckedChange: (checked: Boolean, index: Int) -> Unit = { _, _ -> },
@@ -101,7 +102,8 @@ fun TapeCheckItem(
                     count,
                     position,
                     currentName,
-                    LocalTextStyle.current.copy(fontSize = smallFontSize)
+                    isPlaying,
+                    style = LocalTextStyle.current.copy(fontSize = smallFontSize)
                 )
                 PlaybackValueItem(
                     volume,
@@ -144,9 +146,10 @@ private fun TapeCheckItemPreview() {
             1.0f,
             1000,
             500,
-            true,
-            ItemStatus.Normal,
-            true
+            isCurrent = true,
+            isPlaying = true,
+            status = ItemStatus.Normal,
+            isChecked = true
         )
     }
 }

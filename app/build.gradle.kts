@@ -19,8 +19,8 @@ android {
         applicationId = "com.hashsoft.audiotape"
         minSdk = 28
         targetSdk = 37
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

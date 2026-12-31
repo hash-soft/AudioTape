@@ -33,7 +33,7 @@ fun TapeView(
     val showConfirmDialog = remember { mutableStateOf(false) }
     val available by viewModel.availableState.collectAsStateWithLifecycle()
 
-    val (displayTapeList, sortOrder) = displayTapePair
+    val [displayTapeList, sortOrder] = displayTapePair
     val deleteMode = viewMode == TapeViewMode.DeleteTape
     val context = LocalContext.current
 
@@ -72,7 +72,7 @@ fun TapeView(
         },
         onSelectedAllCheck = {
             val ids = mutableIntSetOf().apply {
-                for (i in 0 until displayTapeList.size) {
+                for (i in displayTapeList.indices) {
                     add(i)
                 }
             }

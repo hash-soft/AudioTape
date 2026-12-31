@@ -73,6 +73,7 @@ fun TapeList(
                     tape.createTime,
                     tape.lastPlayedAt,
                     item.isCurrent,
+                    item.isPlaying,
                     item.status,
                     isChecked = deleteIdsSet.contains(it),
                     onCheckedChange = onCheckedChange
@@ -94,6 +95,7 @@ fun TapeList(
                     tape.createTime,
                     tape.lastPlayedAt,
                     item.isCurrent,
+                    item.isPlaying,
                     item.status,
                     audioCallback = audioCallback
                 )

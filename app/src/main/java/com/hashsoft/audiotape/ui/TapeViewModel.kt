@@ -10,12 +10,15 @@ import com.hashsoft.audiotape.data.AudioStoreRepository
 import com.hashsoft.audiotape.data.AudioTapeDto
 import com.hashsoft.audiotape.data.AudioTapeListSortOrder
 import com.hashsoft.audiotape.data.AudioTapeRepository
+import com.hashsoft.audiotape.data.ControllerRepository
+import com.hashsoft.audiotape.data.DisplayPlayingSource
 import com.hashsoft.audiotape.data.FolderStateRepository
 import com.hashsoft.audiotape.data.ItemStatus
 import com.hashsoft.audiotape.data.PlayingStateRepository
 import com.hashsoft.audiotape.data.StorageItemListUseCase
 import com.hashsoft.audiotape.data.StorageVolumeRepository
 import com.hashsoft.audiotape.data.TapeStateRepository
+import com.hashsoft.audiotape.logic.PlaybackHelper
 import com.hashsoft.audiotape.logic.StorageHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
@@ -43,6 +46,7 @@ class TapeViewModel @Inject constructor(
     private val _audioTapeRepository: AudioTapeRepository,
     private val _folderStateRepository: FolderStateRepository,
     private val _audioStoreRepository: AudioStoreRepository,
+    controllerPlayingRepository: ControllerRepository,
     storageVolumeRepository: StorageVolumeRepository,
     private val _tapeStateRepository: TapeStateRepository
 ) :
@@ -84,7 +88,13 @@ class TapeViewModel @Inject constructor(
      * 現在再生中のフォルダかどうかの情報を含めて公開される
      */
     val displayTapeListState =
-        combine(_baseState, _playingStateRepository.playingStateFlow()) { pair, playingState ->
+        combine(
+            _baseState,
+            _playingStateRepository.playingStateFlow(),
+            controllerPlayingRepository.playbackStatus
+        ) { pair, playingState, playbackStatus ->
+            val displayPlaying = PlaybackHelper.playbackStatusToDisplayPlayingSource(playbackStatus)
+            val isPlayingStatus = displayPlaying != DisplayPlayingSource.Pause
             pair.first.map { triple ->
                 val audioTape = triple.first
                 val isCurrent = playingState.folderPath == audioTape.folderPath
@@ -97,12 +107,14 @@ class TapeViewModel @Inject constructor(
                     StorageItemListUseCase.sortedAudioList(audioList, audioTape.sortOrder)
                 val currentAudioNo =
                     sortedList.indexOfFirst { it.name == audioTape.currentName } + 1
+                val isPlaying = isCurrent && isPlayingStatus
                 DisplayTapeItem(
                     audioTape,
                     sortedList,
                     triple.second,
                     currentAudioNo,
                     isCurrent,
+                    isPlaying,
                     status = StorageHelper.checkState(
                         sortedList.size,
                         currentAudioNo > 0,
@@ -275,6 +287,7 @@ data class DisplayTapeItem(
     val treeList: List<String>? = null,
     val currentAudioNo: Int = 0,
     val isCurrent: Boolean = false,
+    val isPlaying: Boolean = false,
     val status: ItemStatus = ItemStatus.Normal
 )
 

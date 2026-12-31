@@ -73,6 +73,7 @@ fun TapeItem(
     createTime: Long,
     lastPlayedAt: Long,
     isCurrent: Boolean,
+    isPlaying: Boolean,
     status: ItemStatus,
     audioCallback: (AudioCallbackArgument) -> Unit = {}
 ) {
@@ -108,6 +109,7 @@ fun TapeItem(
                     count,
                     position,
                     currentName,
+                    isPlaying,
                     LocalTextStyle.current.copy(fontSize = smallFontSize)
                 )
                 PlaybackValueItem(
@@ -160,8 +162,9 @@ private fun TapeItemPreview() {
             1.0f,
             1000,
             500,
-            true,
-            ItemStatus.Missing,
+            isCurrent = true,
+            isPlaying = true,
+            status = ItemStatus.Missing,
         )
     }
 }
