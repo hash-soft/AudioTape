@@ -10,13 +10,15 @@ plugins {
 android {
     namespace = "com.hashsoft.audiotape"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "com.hashsoft.audiotape"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 10000
         versionName = "1.0.0"
 
@@ -26,6 +28,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -47,11 +50,14 @@ android {
 }
 
 dependencies {
-
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
+    constraints {
+        // 同じのを複数回使用するとIDE警告になるのでconstraintsで包んでいる
+        implementation(platform(libs.androidx.compose.bom))
+    }
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
@@ -75,9 +81,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.guava)
     implementation(libs.aboutlibraries.compose.m3)
     testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)

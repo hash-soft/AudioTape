@@ -40,8 +40,7 @@ class MediaSessionCallback(
             // 通知バーが必要な時だけくるはず
             Timber.d("isMediaNotificationController")
         }
-        return MediaSession.ConnectionResult.AcceptedResultBuilder(session).build()
-        //return super.onConnect(session, controller)
+        return MediaSession.ConnectionResult.AcceptedResultBuilder(session, controller).build()
     }
 
     override fun onDisconnected(

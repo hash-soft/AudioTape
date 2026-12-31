@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -54,9 +55,11 @@ fun WaveformSlider(
     options: WaveformSliderOptions = WaveformSliderDefaults.options()
 ) {
     val safeValue = value.coerceIn(0f, 1f)
+    val sliderState = remember { SliderState(value = safeValue) }
+    sliderState.value = safeValue
     // つまみ
     Slider(
-        value = safeValue,
+        state = sliderState,
         onValueChange = onValueChange,
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,
